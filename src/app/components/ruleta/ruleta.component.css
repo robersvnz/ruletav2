@@ -1,0 +1,391 @@
+body {
+  font-family: Arial, sans-serif;
+  background: #e6f5e6; /* Verde pastel suave */
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  min-height: 100vh;
+}
+
+.container {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  gap: 8px;
+  padding: 20px 16px;
+}
+
+.main-title {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+}
+
+.main-title h1 {
+  font-weight: 600;
+  margin: 0;
+}
+
+.main-title span {
+  font-size: 28px;
+}
+
+.card {
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  width: 400px;
+  text-align: center;
+  margin-top: 16px;
+}
+
+.card-title {
+  margin-bottom: 20px;
+  font-size: 22px;
+  color: #333;
+}
+
+.form-group {
+  margin-bottom: 20px;
+  text-align: left;
+}
+
+label {
+  font-weight: bold;
+  display: block;
+  margin-bottom: 5px;
+}
+
+input {
+  width: 100%;
+  padding: 10px;
+  font-size: 16px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+small {
+  display: block;
+  margin-top: 5px;
+  font-size: 12px;
+  color: #666;
+}
+
+.btn {
+  width: 100%;
+  background: #198754;
+  color: white;
+  padding: 12px;
+  border: none;
+  border-radius: 6px;
+  font-size: 16px;
+  cursor: pointer;
+  font-weight: bold;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn:hover {
+  background: #157347;
+}
+
+.footer {
+  margin-top: 15px;
+  font-size: 12px;
+  color: #666;
+}
+
+.roulette-container {
+  opacity: 1;
+  transition: opacity 0.3s ease-in-out;
+}
+
+/* Ruleta */
+#wheel {
+  width: 400px;
+  height: 400px;
+  border-radius: 50%;
+  border: 8px solid #ffd002;
+  overflow: hidden; /* 🔹 recorta la imagen en círculo */
+  margin: 20px auto;
+  position: relative;
+  padding: 10px;
+
+  /* animación de giro */
+  transform: rotate(var(--final-rotation, 0deg));
+  transition: transform 4s cubic-bezier(0.25, 1, 0.5, 1);
+  transform-origin: center;
+}
+
+#wheel img {
+  width: 110%;
+  height: 110%;
+  object-fit: cover;
+  margin-left: -6%;
+  margin-top: -6%;
+}
+
+/* #wheel::before {
+  content: "▼";
+  font-size: 32px;
+  color: red;
+  position: absolute;
+  top: -40px;
+  left: 50%;
+  transform: translateX(-50%);
+} */
+
+/* efecto achicado */
+.shrink {
+  animation: shrinkOut 1s forwards;
+}
+
+@keyframes shrinkOut {
+  from {
+    transform: scale(1);
+    opacity: 1;
+  }
+  to {
+    transform: scale(0);
+    opacity: 0;
+  }
+}
+
+/* Texto resultado */
+.result-text {
+  font-size: 20px;
+  font-weight: bold;
+  color: #1f1f1f;
+  margin-top: 20px;
+}
+
+.hidden {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease-in-out;
+}
+
+
+.aprobado {
+  color: green;
+  font-weight: bold;
+}
+
+.rechazado {
+  color: red;
+  font-weight: bold;
+}
+
+.spinner {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  border: 2px solid #fff;        /* color del borde */
+  border-top: 2px solid #3498db; /* color de la animación */
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  margin-right: 5px;
+  vertical-align: middle;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.countdown-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.8); /* fondo oscuro */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 3rem;
+  font-weight: bold;
+  z-index: 1000;
+}
+
+.error-message {
+  color: red;
+  font-size: 14px;
+  margin-top: 5px;
+}
+
+
+.premio-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.4);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+.premio-card {
+  background: #fff;
+  border-radius: 16px;
+  padding: 30px 40px;
+  max-width: 420px;
+  width: 90%;
+  text-align: center;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+  animation: fadeIn 0.5s ease;
+}
+
+.icons {
+  font-size: 28px;
+  margin-bottom: 10px;
+}
+
+.titulo {
+  font-size: 28px;
+  font-weight: bold;
+  margin: 0;
+  color: #222;
+}
+
+.badge {
+  display: inline-block;
+  background: #d4fbe2;
+  color: #1a8b4a;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 14px;
+  margin: 10px 0 20px 0;
+}
+
+.mensaje {
+  font-size: 18px;
+  font-weight: 500;
+  margin: 0 0 10px 0;
+}
+
+.submensaje {
+  font-size: 14px;
+  color: #555;
+  margin-bottom: 25px;
+}
+
+.form-group {
+  text-align: left;
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 14px;
+  margin-bottom: 6px;
+  color: #333;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  font-size: 14px;
+  outline: none;
+}
+
+.form-group input:focus {
+  border-color: #4caf93;
+  box-shadow: 0 0 4px rgba(76, 175, 147, 0.4);
+}
+
+.btn-premio {
+  background: #7ed9b3;
+  color: #fff;
+  border: none;
+  padding: 14px;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  width: 100%;
+  margin-top: 10px;
+  transition: background 0.3s ease;
+}
+
+.btn-premio:hover {
+  background: #66c89f;
+}
+
+.info {
+  margin-top: 15px;
+  font-size: 12px;
+  color: #777;
+}
+
+/* Animación */
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.terminos_condiciones {
+  margin-top: 12px;
+}
+
+.terminos_condiciones a {
+    font-size: 14px;
+  color: #0044cb;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.poppup-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.4);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+
+.poppup {
+  width: 600px;
+  height: auto;
+  background: #fff;
+  border-radius: 16px;
+   animation: fadeIn 0.5s ease;
+}
+
+.poppup .encabezado {
+  padding: 20px 16px;
+  border-bottom: 1px solid #cecece;
+}
+
+.poppup .poppup-cuerpo {
+  padding: 24px 40px;
+}
+
+.poppup .poppup-cuerpo  ul li  {
+  font-size: 14px;
+  margin-bottom: 12px;
+  color: #5c5c5c;
+  line-height: 18px;
+}
+

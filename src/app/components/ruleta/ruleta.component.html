@@ -1,0 +1,184 @@
+<body>
+  <div class="container">
+    <div class="main-title">
+      <span>🏆</span>
+      <h1>Ruleta de la suerte</h1>
+      <span>✨</span>
+    </div>
+    <div>
+      <p>
+        Ingresa tu DNI, evalúa tu crédito y gira la ruleta para ganar increíbles
+        premios.
+      </p>
+    </div>
+    <div>
+      <p>¡Solo una oportunidad por DNI!</p>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="card" *ngIf="!showRoulette">
+      <h2 class="card-title">Comenzar Juego</h2>
+
+      <div class="form-group">
+        <label for="dni">Número de DNI</label>
+        <input
+          type="text"
+          id="dni"
+          [(ngModel)]="numeroDocumento"
+          placeholder="12345678"
+          maxlength="8"
+        />
+        <small>Ingresa tu DNI de 8 dígitos para evaluar tu crédito</small>
+        <div *ngIf="mensajeError" class="error-message">{{ mensajeError }}</div>
+      </div>
+      <div class="form-group">
+        <label for="celular">Número de Celular</label>
+        <input type="text" id="celular" placeholder="999999999" maxlength="9" [(ngModel)]="celular" />
+        <small>Ingresa tu numero de celular de 9 dígitos</small>
+      </div>
+
+      <div style="margin-bottom: 16px" *ngIf="dictamen">
+        <p
+          class="dictamen"
+          [ngClass]="{
+            aprobado: dictamen === 'APROBADO',
+            rechazado: dictamen === 'RECHAZADO'
+          }"
+        >
+          {{ dictamen }}
+        </p>
+      </div>
+
+      <div style="margin-bottom: 16px" *ngIf="dictamen === null">
+        <p
+          class="dictamen"
+          [ngClass]="{
+            aprobado: dictamen === 'APROBADO',
+            rechazado: dictamen === 'RECHAZADO' || dictamen === null
+          }"
+        >
+          {{ dictamen ? dictamen : "RECHAZADO" }}
+        </p>
+      </div>
+
+      <button class="btn" (click)="evaluarYJugar()" [disabled]="loading">
+        <ng-container *ngIf="!loading; else loadingTpl">
+          <span>💳</span> Evaluar y Jugar
+        </ng-container>
+
+        <ng-template #loadingTpl>
+          <span class="spinner"></span> Cargando...
+        </ng-template>
+      </button>
+
+      <p class="footer">
+        Al continuar, aceptas que evaluemos tu información crediticia <br />
+        Solo una participación por DNI
+      </p>
+      <div class="terminos_condiciones">
+        <a (click)="openTerminos()">Ver terminos y condiciones</a>
+      </div>
+    </div>
+
+    <p *ngIf="mensaje && !showPremio" class="result-text">{{ mensaje }}</p>
+
+    <!-- Pantalla de cuenta regresiva -->
+    <div *ngIf="showCountdown" class="countdown-overlay">
+      <h1>COMIENZA EN {{ countdown }}</h1>
+    </div>
+
+    <!-- Ruleta -->
+    <div class="roulette-container" *ngIf="showRoulette">
+      <div id="wheel" [class.shrink]="shrinking">
+        <img src="/assets/ruleta.png" alt="ruleta" />
+      </div>
+      <!-- <button class="btn" (click)="spin()">🎡 Girar Ruleta</button> -->
+      <p>{{ result }}</p>
+    </div>
+
+    <!-- Overlay premio -->
+    <div *ngIf="showPremio" class="premio-overlay">
+      <div class="premio-card">
+        <!-- Iconos superiores -->
+        <div class="icons">🏆 ✨ 🎁 ✨ 🏆</div>
+
+        <h2 class="titulo">¡Felicidades!</h2>
+        <span class="badge">🎉 Ganador Oficial</span>
+
+        <p class="mensaje">{{ mensaje }}</p>
+        <p class="submensaje">
+          Ingresa tu correo electrónico para recibir las instrucciones y
+          reclamar tu premio
+        </p>
+
+        <!-- Formulario -->
+        <div class="form-group">
+          <label for="email">📧 Correo electrónico</label>
+          <input
+            id="email"
+            type="email"
+            placeholder="tu@ejemplo.com"
+            [(ngModel)]="correo"
+          />
+          <p class="error-message" *ngIf="errorCorreo">{{ errorCorreo }}</p>
+        </div>
+
+        <button class="btn-premio" (click)="enviarCorreo()">
+          🎁 Reclamar mi premio
+        </button>
+
+        <p class="info">🔒 Tu información está segura con nosotros</p>
+      </div>
+    </div>
+
+    <!-- Resultado -->
+    <!-- <p *ngIf="result" class="result-text">{{ result }}</p> -->
+  </div>
+
+  <div class="poppup-overlay" *ngIf="isOpenTerminos">
+    <div class="poppup">
+      <div class="encabezado">
+        <h4>Términos y Condiciones de la Promoción</h4>
+      </div>
+      <div class="poppup-cuerpo">
+        <ul>
+          <li>
+            La participación en la ruleta es válida solo para clientes que
+            aprueben la evaluación crediticia.
+          </li>
+          <li>
+            El beneficio de <span style="font-weight: 600;">“Cuota GRATIS de S/100”</span> aplica sobre la última cuota
+            del financiamiento, siempre que el cliente se mantenga al día en sus
+            pagos.
+          </li>
+          <li>
+            El beneficio de <span style="font-weight: 600;">“Financiamiento con TCEA 0%”</span> aplica únicamente para
+            los productos seleccionados y según plazo definido por la empresa.
+          </li>
+          <li>
+            Los beneficios de <span style="font-weight: 600;">“S/50 de descuento en celulares”</span> y <span style="font-weight: 600;">“S/30 de
+            descuento en celulares”</span> aplican únicamente en modelos seleccionados,
+            sujetos a disponibilidad de stock.
+          </li>
+          <li>
+            El <span style="font-weight: 600;">“Seguro de Pantalla GRATIS”</span> aplica para equipos con un valor de
+            hasta S/700.
+          </li>
+          <li>
+            El <span style="font-weight: 600;">“Seguro de Robo GRATIS”</span> aplica para equipos con un valor de hasta
+            S/900.
+          </li>
+          <li>
+            Los premios no son acumulables entre sí y son personales e
+            intransferibles.
+          </li>
+          <li>Promoción válida hasta agotar stock de premios.</li>
+        </ul>
+        <div style="margin-top: 24px;">
+          <button class="btn" (click)="closeTerminos()">Aceptar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
